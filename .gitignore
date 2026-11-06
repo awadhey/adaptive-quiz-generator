@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Generated data (uploads, FAISS indexes, metadata)
+data/
+*.pkl
+*.index
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local course material
+*.pdf

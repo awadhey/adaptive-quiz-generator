@@ -1,0 +1,121 @@
+import os
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+
+from app.retrieval.retriever import (
+    retrieve_initial_quiz_chunks,
+    build_context_from_chunks
+)
+
+from app.AI.quiz_generator import generate_quiz
+
+from app.services.evaluation import (
+    evaluate_answers,
+    compute_weighted_topic_performance,
+    calculate_weighted_accuracy
+)
+
+from app.services.adaptation import decide_next_difficulty
+
+
+router = APIRouter(
+    prefix="/quizzes",
+    tags=["Quizzes"]
+)
+
+
+# -------------------------
+# Request Models
+# -------------------------
+
+class QuizGenerationRequest(BaseModel):
+    resource_id: str
+    subject: str
+    education_level: str
+
+
+class StudentAnswer(BaseModel):
+    question_id: int
+    selected_option: str
+
+
+class QuizSubmissionRequest(BaseModel):
+    quiz: dict
+    answers: list[StudentAnswer]
+
+
+# -------------------------
+# Generate Initial Quiz
+# -------------------------
+
+@router.post("/generate")
+def generate_initial_quiz(request: QuizGenerationRequest):
+
+    metadata_path = os.path.join(
+        "data/vector_store",
+        f"{request.resource_id}_meta.pkl"
+    )
+
+    if not os.path.exists(metadata_path):
+        raise HTTPException(
+            status_code=404,
+            detail="Resource not found."
+        )
+
+    initial_chunks = retrieve_initial_quiz_chunks(
+        metadata_path=metadata_path,
+        chunk_count=8
+    )
+
+    context = build_context_from_chunks(initial_chunks)
+
+    quiz = generate_quiz(
+        grade=request.education_level,
+        subject=request.subject,
+        context=context
+    )
+
+    if quiz is None:
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to generate quiz."
+        )
+
+    return quiz
+
+
+# -------------------------
+# Submit and Evaluate Quiz
+# -------------------------
+
+@router.post("/submit")
+def submit_quiz(request: QuizSubmissionRequest):
+
+    student_answers = [
+        answer.model_dump()
+        for answer in request.answers
+    ]
+
+    evaluations = evaluate_answers(
+        quiz=request.quiz,
+        student_answers=student_answers
+    )
+
+    topic_stats = compute_weighted_topic_performance(
+        evaluations
+    )
+
+    weighted_accuracy = calculate_weighted_accuracy(
+        topic_stats
+    )
+
+    difficulty_plan = decide_next_difficulty(
+        weighted_accuracy
+    )
+
+    return {
+        "evaluations": evaluations,
+        "weighted_accuracy": weighted_accuracy,
+        "difficulty_plan": difficulty_plan
+    }

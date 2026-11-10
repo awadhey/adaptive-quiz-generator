@@ -1,4 +1,5 @@
 import os
+import uuid
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
@@ -52,6 +53,14 @@ class QuizSubmissionRequest(BaseModel):
 
 @router.post("/generate")
 def generate_initial_quiz(request: QuizGenerationRequest):
+
+    try:
+        uuid.UUID(request.resource_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid resource_id"
+        )
 
     metadata_path = os.path.join(
         "data/vector_store",

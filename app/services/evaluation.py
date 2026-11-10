@@ -11,9 +11,9 @@ def evaluate_answers(quiz, student_answers):
     for question in quiz["questions"]:
 
         student_answer = next(
-            answer["selected_option"]
+            (answer["selected_option"]
             for answer in student_answers
-            if answer["question_id"] == question["question_id"]
+            if answer["question_id"] == question["question_id"]), None
         )
 
         is_correct = (

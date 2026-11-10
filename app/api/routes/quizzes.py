@@ -42,7 +42,7 @@ class StudentAnswer(BaseModel):
 
 
 class QuizSubmissionRequest(BaseModel):
-    quiz: dict
+    quiz_id: str
     answers: list[StudentAnswer]
 
 
@@ -113,13 +113,20 @@ def generate_initial_quiz(request: QuizGenerationRequest):
 @router.post("/submit")
 def submit_quiz(request: QuizSubmissionRequest):
 
+    quiz = load_quiz(request.quiz_id)
+    if quiz is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Quiz not found."
+        )
+
     student_answers = [
         answer.model_dump()
         for answer in request.answers
     ]
 
     evaluations = evaluate_answers(
-        quiz=request.quiz,
+        quiz= quiz,
         student_answers=student_answers
     )
 

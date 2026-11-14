@@ -1,9 +1,34 @@
 import json
 from app.AI.client import client
 from app.AI.prompts import build_quiz_prompt, build_quiz_next_prompt
+from pydantic import ValidationError
+from app.AI.quiz_schema import Quiz
 
 
 MODEL_NAME = "openai/gpt-oss-120b"
+
+DIFFICULTY_WEIGHTS = {"easy": 1, "medium": 2, "hard": 3}
+
+
+def parse_quiz(raw_output):
+    """
+    Turn the LLM's raw text into a validated quiz dict.
+    Returns None if the output is not valid JSON or not a valid quiz.
+    """
+    try:
+        data = json.loads(raw_output)
+        quiz = Quiz.model_validate(data)
+    except (json.JSONDecodeError, ValidationError, TypeError) as error:
+        print("Invalid quiz from LLM:", error)
+        print(raw_output)
+        return None
+
+    quiz_dict = quiz.model_dump()
+
+    for question in quiz_dict["questions"]:
+        question["weight"] = DIFFICULTY_WEIGHTS[question["difficulty"]]
+
+    return quiz_dict
 
 
 def generate_quiz(grade, subject, context):
@@ -30,13 +55,7 @@ def generate_quiz(grade, subject, context):
 
     raw_output = response.choices[0].message.content
 
-    try:
-        return json.loads(raw_output)
-
-    except json.JSONDecodeError:
-        print("Failed to parse quiz JSON.")
-        print(raw_output)
-        return None
+    return parse_quiz(raw_output)
 
 
 def generate_adaptive_quiz(
@@ -71,10 +90,4 @@ def generate_adaptive_quiz(
 
     raw_output = response.choices[0].message.content
 
-    try:
-        return json.loads(raw_output)
-
-    except json.JSONDecodeError:
-        print("Failed to parse adaptive quiz JSON.")
-        print(raw_output)
-        return None
+    return parse_quiz(raw_output)

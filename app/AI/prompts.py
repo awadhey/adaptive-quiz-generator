@@ -26,7 +26,6 @@ Rules:
 - There must be ONLY ONE correct option.
 - Include a mix of easy, medium, and hard questions.
 - Assign a difficulty level to each question (easy | medium | hard).
-- Assign a WEIGHT to each question (1–5).
 - Do NOT invent facts.
 - Do NOT repeat questions.
 - Do NOT add explanations outside JSON.
@@ -47,7 +46,6 @@ Required JSON format:
       "question_id": 1,
       "topic": "",
       "difficulty": "easy | medium | hard",
-      "weight": 1,
       "question_text": "",
       "options": {{
         "A": "",
@@ -115,7 +113,6 @@ Rules:
 - There must be ONLY ONE correct option.
 - Include a mix of easy, medium, and hard questions based on chapter difficulty.
 - Assign a difficulty level to each question (easy | medium | hard).
-- Assign a WEIGHT to each question (1–5).
 - Do NOT invent facts.
 - Do NOT repeat questions.
 - Do NOT add explanations outside JSON.
@@ -132,7 +129,6 @@ Required JSON format:
       "question_id": 1,
       "topic": "",
       "difficulty": "easy | medium | hard",
-      "weight": 1,
       "question_text": "",
       "options": {{
         "A": "",

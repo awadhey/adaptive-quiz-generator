@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import UploadForm from './components/UploadForm'
 import QuizView from './components/QuizView'
+import ResultsView from './components/ResultsView'
 
 function App() {
   const [quiz, setQuiz] = useState(null)
   const [results, setResults] = useState(null)
+    function handleRestart() {
+    setQuiz(null)
+    setResults(null)
+  }
 
   let screen
   if (results) {
-    screen = (
-      <pre className="w-full max-w-2xl bg-white p-4 rounded-xl text-xs overflow-auto">
-        {JSON.stringify(results, null, 2)}
-      </pre>
-    )
+    screen = <ResultsView results={results} onRestart={handleRestart} />
   } else if (quiz) {
     screen = <QuizView quiz={quiz} onResults={setResults} />
   } else {

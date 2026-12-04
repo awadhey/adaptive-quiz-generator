@@ -3,6 +3,7 @@ import UploadForm from './components/UploadForm'
 import QuizView from './components/QuizView'
 import ResultsView from './components/ResultsView'
 import Hero from './components/Hero'
+import Navbar from './components/Navbar'
 
 function App() {
   const [quiz, setQuiz] = useState(null)
@@ -22,16 +23,18 @@ function App() {
   }
 
     return (
-    <div className="min-h-screen bg-slate-100">
-      <Hero />
+    <div className="min-h-screen">
+      <Navbar />
+      <div className="bg-pattern fixed inset-0 -z-10" />
+        <Hero />
 
-      <section
-        id="app-section"
-        className="min-h-screen flex flex-col items-center gap-6 py-12 px-4"
-      >
-        <h2 className="text-3xl font-bold text-indigo-600">Adaptive Quiz Generator</h2>
-        {screen}
-      </section>
+        <section
+          id="app-section"
+          className="min-h-screen flex flex-col items-center gap-6 pt-24 pb-12 px-4"
+        >
+          <h2 className="text-3xl font-bold text-accent">Adaptive Quiz Generator</h2>
+          {screen}
+        </section>
     </div>
   )
 }

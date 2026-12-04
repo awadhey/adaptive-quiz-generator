@@ -2,6 +2,7 @@ import { useState } from 'react'
 import UploadForm from './components/UploadForm'
 import QuizView from './components/QuizView'
 import ResultsView from './components/ResultsView'
+import Hero from './components/Hero'
 
 function App() {
   const [quiz, setQuiz] = useState(null)
@@ -20,10 +21,17 @@ function App() {
     screen = <UploadForm onQuizReady={setQuiz} />
   }
 
-  return (
-    <div className="min-h-screen bg-slate-100 flex flex-col items-center gap-6 py-12 px-4">
-      <h1 className="text-3xl font-bold text-indigo-600">Adaptive Quiz Generator</h1>
-      {screen}
+    return (
+    <div className="min-h-screen bg-slate-100">
+      <Hero />
+
+      <section
+        id="app-section"
+        className="min-h-screen flex flex-col items-center gap-6 py-12 px-4"
+      >
+        <h2 className="text-3xl font-bold text-indigo-600">Adaptive Quiz Generator</h2>
+        {screen}
+      </section>
     </div>
   )
 }

@@ -1,11 +1,6 @@
 import { useState } from 'react'
 import { submitQuiz } from '../api'
-
-const DIFFICULTY_STYLES = {
-  easy: 'bg-green-400/10 text-green-400',
-  medium: 'bg-accent/10 text-accent',
-  hard: 'bg-orange-400/10 text-orange-400',
-}
+import { DIFFICULTY_STYLES } from '../difficulty'
 
 function QuizView({ quiz, onResults }) {
   const [answers, setAnswers] = useState({})

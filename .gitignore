@@ -14,3 +14,5 @@ venv/
 
 # Local course material
 *.pdf
+# Temporary sample (university slides) - replace with own PDF before deploy
+frontend/public/sample/

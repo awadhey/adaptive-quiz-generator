@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { uploadPdf, generateQuiz } from '../api'
+import { motion} from 'motion/react'
 
 function UploadForm({ file, onFileChange, onQuizReady }) {
   const [subject, setSubject] = useState('')
@@ -24,7 +25,8 @@ function UploadForm({ file, onFileChange, onQuizReady }) {
   }
 
   return (
-    <form
+    <motion.form
+      layout
       onSubmit={handleSubmit}
         className="w-full max-w-md bg-surface border border-line rounded-2xl shadow-lg shadow-black/40 p-6 flex flex-col gap-4"
     >
@@ -45,8 +47,7 @@ function UploadForm({ file, onFileChange, onQuizReady }) {
         </p>
       )}
 
-      <label className="flex flex-col gap-1 text-sm white
-      ">
+      <label className="flex flex-col gap-1 text-sm text-white">
         Subject
         <input
           type="text"
@@ -57,7 +58,7 @@ function UploadForm({ file, onFileChange, onQuizReady }) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm white">
+      <label className="flex flex-col gap-1 text-sm text-white">
         Education level
         <select
           value={educationLevel}
@@ -79,7 +80,7 @@ function UploadForm({ file, onFileChange, onQuizReady }) {
       >
         {loading ? 'Generating quiz… this can take up to a minute' : 'Generate quiz'}
       </button>
-    </form>
+    </motion.form>
   )
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import UploadForm from './components/UploadForm'
+import UploadPage from './components/UploadPage'
 import QuizView from './components/QuizView'
 import ResultsView from './components/ResultsView'
 import Hero from './components/Hero'
@@ -19,7 +19,7 @@ function App() {
   } else if (quiz) {
     screen = <QuizView quiz={quiz} onResults={setResults} />
   } else {
-    screen = <UploadForm onQuizReady={setQuiz} />
+    screen = <UploadPage onQuizReady={setQuiz} />
   }
 
     return (

@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { uploadPdf, generateQuiz } from '../api'
 
-function UploadForm({ onQuizReady }) {
-  const [file, setFile] = useState(null)
+function UploadForm({ file, onFileChange, onQuizReady }) {
   const [subject, setSubject] = useState('')
   const [educationLevel, setEducationLevel] = useState('University')
   const [loading, setLoading] = useState(false)
@@ -31,15 +30,20 @@ function UploadForm({ onQuizReady }) {
     >
       <h2 className="text-xl font-semibold text-white">Create a quiz</h2>
 
-      <label className="flex flex-col gap-1 text-sm white">
+      <label className="flex flex-col gap-1 text-sm text-white">
         Study material (PDF)
         <input
           type="file"
           accept="application/pdf"
-          onChange={(e) => setFile(e.target.files[0])}
+          onChange={(e) => onFileChange(e.target.files[0])}
           className="text-sm text-neutral-400 file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:font-medium file:text-black hover:file:bg-accent-strong"
         />
-      </label>
+      </label> 
+            {file && (
+        <p className="text-xs text-neutral-400">
+          Selected: <span className="text-accent">{file.name}</span>
+        </p>
+      )}
 
       <label className="flex flex-col gap-1 text-sm white
       ">
@@ -53,8 +57,7 @@ function UploadForm({ onQuizReady }) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm white
-      ">
+      <label className="flex flex-col gap-1 text-sm white">
         Education level
         <select
           value={educationLevel}

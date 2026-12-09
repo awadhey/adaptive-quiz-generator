@@ -78,31 +78,67 @@ function ResultsView({ results, onRestart }) {
         <h2 className="text-lg font-semibold text-white">Answers & explanations</h2>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {evaluations.map((evaluation) => (
-            <div
-              key={evaluation.question_id}
-              className={`bg-white rounded-2xl shadow p-5 flex flex-col gap-2 border-l-4 ${
-                evaluation.is_correct ? 'border-green-500' : 'border-red-500'
-              }`}
-            >
-              <p className="font-medium text-slate-800">
-                {evaluation.is_correct ? '✅' : '❌'} {evaluation.question_id}. {evaluation.question_text}
-              </p>
+          {evaluations.map((evaluation) => {
+            const skipped = evaluation.selected_option == null
+            let status = 'Incorrect'
+            if (evaluation.is_correct) status = 'Correct'
+            else if (skipped) status = 'Skipped'
 
-              <p className="text-sm text-slate-600">
-                Your answer: <strong>{evaluation.selected_option ?? 'Skipped'}</strong>
-              </p>
+            return (
+              <div
+                key={evaluation.question_id}
+                className={`bg-page border border-line border-l-4 rounded-xl p-5 flex flex-col gap-3 ${
+                  evaluation.is_correct ? 'border-l-green-400' : 'border-l-red-400'
+                }`}
+              >
+                {/* Tags + status */}
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="bg-white/5 border border-line text-neutral-300 rounded-full px-2 py-0.5">
+                    {evaluation.topic}
+                  </span>
+                  <span className={`rounded-full px-2 py-0.5 ${DIFFICULTY_STYLES[evaluation.difficulty]}`}>
+                    {evaluation.difficulty}
+                  </span>
+                  <span
+                    className={`ml-auto font-medium ${
+                      evaluation.is_correct ? 'text-green-400' : 'text-red-400'
+                    }`}
+                  >
+                    {status}
+                  </span>
+                </div>
 
-              {!evaluation.is_correct && (
-                <>
-                  <p className="text-sm text-slate-600">
-                    Correct answer: <strong>{evaluation.correct_option}. {evaluation.correct_answer_text}</strong>
+                {/* Question */}
+                <p className="font-medium text-white">
+                  {evaluation.question_id}. {evaluation.question_text}
+                </p>
+
+                {/* Answers */}
+                <div className="flex flex-col gap-1 text-sm">
+                  <p className="text-neutral-400">
+                    Your answer:{' '}
+                    <span className={evaluation.is_correct ? 'text-green-400 font-medium' : 'text-red-400 font-medium'}>
+                      {skipped ? 'Skipped' : evaluation.selected_option}
+                    </span>
                   </p>
-                  <p className="text-sm text-slate-500 italic">{evaluation.explanation}</p>
-                </>
-              )}
-            </div>
-          ))}
+
+                  {!evaluation.is_correct && (
+                    <p className="text-neutral-400">
+                      Correct answer:{' '}
+                      <span className="text-green-400 font-medium">
+                        {evaluation.correct_option}. {evaluation.correct_answer_text}
+                      </span>
+                    </p>
+                  )}
+                </div>
+
+                {/* Explanation (shown for every question) */}
+                <p className="text-sm text-neutral-400 italic border-t border-line pt-3">
+                  {evaluation.explanation}
+                </p>
+              </div>
+            )
+          })}
         </div>
       </div>
 

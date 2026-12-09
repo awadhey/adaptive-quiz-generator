@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { uploadPdf, generateQuiz } from '../api'
 import { motion} from 'motion/react'
 
-function UploadForm({ file, onFileChange, onQuizReady }) {
+function UploadForm({ file, isSample, onFileChange, onQuizReady }) {
   const [subject, setSubject] = useState('')
   const [educationLevel, setEducationLevel] = useState('University')
   const [loading, setLoading] = useState(false)
@@ -35,17 +35,29 @@ function UploadForm({ file, onFileChange, onQuizReady }) {
       <label className="flex flex-col gap-1 text-sm text-white">
         Study material (PDF)
         <input
+          key= {isSample ? 'sample' : 'user-file'}
           type="file"
           accept="application/pdf"
           onChange={(e) => onFileChange(e.target.files[0])}
           className="text-sm text-neutral-400 file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:font-medium file:text-black hover:file:bg-accent-strong"
         />
       </label> 
-            {file && (
-        <p className="text-xs text-neutral-400">
-          Selected: <span className="text-accent">{file.name}</span>
-        </p>
-      )}
+        {file && isSample && (
+          <motion.div
+            layoutId="sample-pages"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-3 rounded-lg border border-accent/40 bg-page p-2"
+          >
+            <img src="/sample/page-1.png" alt="" className="h-12 w-16 object-cover rounded" />
+            <span className="text-sm text-accent">sample.pdf</span>
+          </motion.div>
+        )}
+
+        {file && !isSample && (
+          <p className="text-xs text-neutral-400">
+            Selected: <span className="text-accent">{file.name}</span>
+          </p>
+        )}
 
       <label className="flex flex-col gap-1 text-sm text-white">
         Subject

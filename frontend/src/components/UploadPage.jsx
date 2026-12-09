@@ -6,10 +6,17 @@ import { AnimatePresence, motion } from 'motion/react'
 function UploadPage({ onQuizReady }) {
   const [file, setFile] = useState(null)
   const [showSample, setShowSample] = useState(true)
+  const [isSample, setIsSample] = useState(false)
 
-  function handleUseSample(sampleFile) {
+    function handleUseSample(sampleFile) {
     setFile(sampleFile)
+    setIsSample(true)
     setShowSample(false)
+  }
+
+  function handleFileChange(chosenFile) {
+    setFile(chosenFile)
+    setIsSample(false)
   }
 
   return (
@@ -18,7 +25,7 @@ function UploadPage({ onQuizReady }) {
         showSample ? 'md:grid-cols-2' : ''
       }`}
     >
-      <UploadForm file={file} onFileChange={setFile} onQuizReady={onQuizReady} />
+      <UploadForm file={file} isSample={isSample} onFileChange={handleFileChange} onQuizReady={onQuizReady} />
             <AnimatePresence mode="popLayout">
             {showSample && (
             <motion.div

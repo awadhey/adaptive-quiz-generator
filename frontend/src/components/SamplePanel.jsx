@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 
 const PAGE_COUNT = 36
 
@@ -34,7 +35,10 @@ function SamplePanel({ onUseSample }) {
         <p className="text-sm text-neutral-400">Scroll through the slides, then use them to generate a quiz.</p>
       </div>
 
-      <div className="h-96 overflow-y-auto rounded-lg border border-line bg-page p-2 flex flex-col gap-2">
+      <motion.div
+        layoutId="sample-pages"
+        className="h-96 overflow-y-auto rounded-lg border border-line bg-page p-2 flex flex-col gap-2"
+      >
         {pages.map((pageNumber) => (
           <img
             key={pageNumber}
@@ -44,7 +48,7 @@ function SamplePanel({ onUseSample }) {
             className="w-full rounded"
           />
         ))}
-      </div>
+      </motion.div>
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 

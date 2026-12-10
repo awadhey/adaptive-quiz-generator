@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 
-const PAGE_COUNT = 36
+const PAGE_COUNT = 5
 
 function SamplePanel({ onUseSample }) {
   const [loading, setLoading] = useState(false)

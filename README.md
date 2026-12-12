@@ -5,10 +5,10 @@ Turn any PDF of study notes into a multiple-choice quiz, get topic-by-topic feed
 **🔗 Live demo:** https://quizgen-ai-gamma.vercel.app
 *(No sign-up needed. Click **"Use this PDF"** to try it with a sample. The first request may take ~30–60 s while the server wakes up.)*
 
-![adaptive-quiz-generator](docs/screenshot1.png)
-![QuizGen AI screenshot](docs/screenshot2.png)
-![QuizGen AI screenshot](docs/screenshot3.png)
-![QuizGen AI screenshot](docs/screenshot4.png)
+![QuizGen AI screenshot](docs/Screenshot1.png)
+![QuizGen AI screenshot](docs/Screenshot2.png)
+![QuizGen AI screenshot](docs/Screenshot3.png)
+![QuizGen AI screenshot](docs/Screenshot4.png)
 
 ---
 
